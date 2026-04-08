@@ -3,15 +3,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Servidor Express Estático</title>
-    <link rel="stylesheet" href="styles.css">
+    <title>Página Principal</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        nav { margin-bottom: 20px; }
+        nav a { margin-right: 15px; text-decoration: none; color: blue; }
+    </style>
 </head>
 <body>
-    <div class="container">
-        <h1>Bienvenido al Servidor Express</h1>
-        <p>Este es un ejemplo de servir archivos estáticos con Express.</p>
-        <button id="cambiarColor">Cambiar Color</button>
-    </div>
-    <script src="script.js"></script>
+    <nav>
+        <a href="/">Inicio</a>
+        <a href="/acerca">Acerca</a>
+        <a href="/contacto">Contacto</a>
+    </nav>
+    <h1>Bienvenido a la Página Principal</h1>
+    <p>Esta es la página de inicio de nuestro sitio web.</p>
+    <p>Explora las otras secciones usando el menú de navegación.</p>
 </body>
 </html>
