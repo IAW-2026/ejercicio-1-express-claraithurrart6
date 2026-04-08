@@ -5,9 +5,9 @@ const app = express();
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-// Servir archivos estáticos desde la carpeta 'public' para que el navegador pueda acceder a ellos
-//app.use(express.static('public'));  
-// no necesito enviar los archivos html desde el servidor,ahora el navegador los puede cargar directamente desde la carpeta public gracias a express.static. 
+// Servir archivos estáticos desde la carpeta 'public' para que el navegador pueda acceder a CSS, imágenes y otros recursos
+app.use(express.static('public'));
+// no necesito enviar los archivos  desde el servidor,ahora el navegador los puede cargar directamente desde la carpeta public gracias a express.static. 
 
 
 
