@@ -5,36 +5,53 @@ const app = express();
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-// Servir archivos estáticos desde la carpeta 'public' para que el navegador pueda acceder a CSS, imágenes y otros recursos
+// Servir archivos estáticos desde la carpeta 'public'
 app.use(express.static('public'));
-// no necesito enviar los archivos  desde el servidor,ahora el navegador los puede cargar directamente desde la carpeta public gracias a express.static. 
-
-
 
 // Ruta raíz - Página principal
 app.get('/', (req, res) => {
   res.sendFile(__dirname + '/public/index.html');
 });
 
-// Ruta /acerca - Información sobre el sitio
-app.get('/acerca', (req, res) => {
-  res.sendFile(__dirname + '/public/acerca.html');
-});
-
-// Ruta /contacto - Formulario o datos de contacto
+// Ruta /contacto - Formulario de contacto
 app.get('/contacto', (req, res) => {
   res.sendFile(__dirname + '/public/contacto.html');
 });
 
-// Ruta para manejar el envío del formulario de contacto
+// Ruta POST /enviar-contacto - Procesar formulario de contacto
 app.post('/enviar-contacto', (req, res) => {
   const { nombre, email, mensaje } = req.body;
+  
+  // Log en consola
   console.log('Nuevo mensaje de contacto:');
   console.log(`Nombre: ${nombre}`);
   console.log(`Email: ${email}`);
   console.log(`Mensaje: ${mensaje}`);
   
-  res.sendFile(__dirname + '/public/gracias.html');
+  // Responder con HTML mostrando los datos enviados
+   res.send(`
+    <main class="container">
+            <head>
+              <meta charset="UTF-8">
+              <title>Mensaje enviado</title>
+              <link rel="stylesheet" href="/styles.css">
+            </head>
+            <body>
+            <h1>¡Gracias por tu mensaje!</h1>
+            <p>Hemos recibido la siguiente información:</p>
+            
+            <div class="card">
+                <h2>Datos Recibidos</h2>
+                <p><strong>Nombre:</strong> ${nombre}</p>
+                <p><strong>Email:</strong> ${email}</p>
+                <p><strong>Mensaje:</strong></p>
+                <p style="white-space: pre-wrap; background: #f5f5f5; padding: 12px; border-radius: 8px;">${mensaje}</p>
+            </div>
+            
+            <p><a href="/contacto">Enviar otro mensaje</a> | <a href="/">Volver al inicio</a></p>
+        </main>
+        </body>
+        `);
 });
 
 // Middleware básico para manejo de errores
