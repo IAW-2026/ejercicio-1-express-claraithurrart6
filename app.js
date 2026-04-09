@@ -25,6 +25,7 @@ app.get('/', (req, res) => {
       <nav>
         <a href="/">Inicio</a>
         <a href="/contacto">Contacto</a>
+        <a href="/encuesta">Encuesta</a>
       </nav>
       <main class="container">
         <h1>Página Principal</h1>
@@ -36,7 +37,6 @@ app.get('/', (req, res) => {
             Visitas: ${contador}
           </p>
         </div>
-      </main>
     </body>
     </html>
   `);
@@ -50,6 +50,38 @@ app.get('/contacto', (req, res) => {
   res.sendFile(__dirname + '/public/contacto.html');
 });
 
+// Ruta /encuesta - Formulario de encuesta simple
+app.get('/encuesta', (req, res) => {
+  res.sendFile(__dirname + '/public/encuesta.html');
+});
+
+// Procesar envío de la encuesta
+app.post('/enviar-encuesta', (req, res) => {
+  const { lenguaje } = req.body;
+  res.send(`
+    <!DOCTYPE html>
+    <html lang="es">
+    <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>Resultado encuesta</title>
+      <link rel="stylesheet" href="/styles.css">
+    </head>
+    <body>
+      <nav>
+        <a href="/">Inicio</a>
+        <a href="/contacto">Contacto</a>
+        <a href="/encuesta">Encuesta</a>
+      </nav>
+      <main class="container">
+        <h1>Gracias por tu respuesta</h1>
+        <p>Elegiste: <strong>${lenguaje}</strong></p>
+        <p><a href="/encuesta">Volver a la encuesta</a></p>
+      </main>
+    </body>
+    </html>
+  `);
+});
 
 
 // Middleware básico para manejo de errores
