@@ -1,20 +1,20 @@
 body {
-  font-family: Arial, sans-serif;
-  line-height: 1.6;
   margin: 0;
-  background: #f4f4f9;
-  color: #333;
+  font-family: Arial, sans-serif;
+  background: #f4f5f8;
+  color: #2c3e50;
 }
 
 nav {
-  background: #c97dd6;
-  padding: 16px;
+  background: #db79b7;
+  padding: 14px 18px;
 }
 
 nav a {
-  color: white;
+  color: #fff;
   text-decoration: none;
-  margin-right: 16px;
+  margin-right: 18px;
+  font-weight: 600;
 }
 
 nav a:hover {
@@ -28,30 +28,44 @@ nav a:hover {
 }
 
 .card {
-  background: white;
-  border-radius: 8px;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  background: #fff;
+  border-radius: 10px;
   padding: 20px;
-  margin-top: 16px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+  margin-top: 20px;
 }
 
-.product-card {
-  border: 1px solid #e3e8ff;
-  border-radius: 6px;
-  padding: 14px;
-  margin-bottom: 12px;
-  background: #fafbff;
+label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
 }
 
-.button {
-  display: inline-block;
-  background: #e0a6ba;
-  color: white;
-  padding: 10px 18px;
-  border-radius: 6px;
-  text-decoration: none;
+input[type="text"], textarea {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 18px;
+  border: 1px solid #dfe3ea;
+  border-radius: 8px;
+  font-size: 1rem;
 }
 
-.error {
-  color: #c0392b;
+button {
+  background: #f87a3c;
+  border: none;
+  color: #fff;
+  padding: 12px 18px;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #e48546;
+}
+
+code {
+  background: #eef4ff;
+  padding: 2px 5px;
+  border-radius: 4px;
 }
