@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Generador de Frases</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <nav>
+    <a href="/">Inicio</a>
+    <a href="/frases.html">Generador de frases</a>
+  </nav>
+  <main class="container">
+    <h1>Frase aleatoria</h1>
+    <p>Haz clic en el botón para obtener una frase nueva desde el servidor sin recargar la página.</p>
+    <button id="cargar-frase" class="button">Obtener frase</button>
+    <section class="card" id="resultado">
+      <p id="frase-text">Aquí aparecerá la frase.</p>
+    </section>
+  </main>
+  <script>
+    const boton = document.getElementById('cargar-frase');
+    const fraseText = document.getElementById('frase-text');
+
+    boton.addEventListener('click', async () => {
+      try {
+        const respuesta = await fetch('/frase');
+        if (!respuesta.ok) {
+          throw new Error('Error al obtener la frase');
+        }
+        const data = await respuesta.json();
+        fraseText.textContent = data.frase || 'No se recibió ninguna frase.';
+      } catch (error) {
+        fraseText.textContent = 'No se pudo cargar la frase. Intenta de nuevo.';
+        console.error(error);
+      }
+    });
+  </script>
+</body>
+</html>
